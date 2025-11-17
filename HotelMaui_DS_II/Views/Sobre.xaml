@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.Sobre"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource MidnightBlue}" >
+    
+    <VerticalStackLayout VerticalOptions="CenterAndExpand">
+
+        <Frame Margin="10" 
+               Padding="20">
+
+            <Label 
+                Grid.Row="1" Grid.Column="0" 
+                Text="Densenvolvido em 2025 por Charles Júnior"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+
+        </Frame>
+
+        <Button Text="Voltar" Clicked="Button_Clicked"></Button>
+    </VerticalStackLayout>
+    
+</ContentPage>

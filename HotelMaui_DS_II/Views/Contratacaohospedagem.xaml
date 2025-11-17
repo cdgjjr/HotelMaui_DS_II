@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.Contratacaohospedagem"
+             Title="Contratacaohospedagem"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource MidnightBlue}">
+             
+    <VerticalStackLayout VerticalOptions="CenterAndExpand"
+                         Padding="10">
+        <Frame>
+            
+            <VerticalStackLayout>
+                
+                <Label 
+                    Text="Cálculo da Diária"
+                    FontFamily="PlaywriteHU"
+                    FontSize="40"
+                    TextColor="{StaticResource Primary}" />
+
+                <Frame Padding="10"></Frame>
+                
+                <VerticalStackLayout>
+                    
+                    <Grid RowDefinitions="Auto, Auto"
+                         ColumnDefinitions="*, *, 2*" >
+
+                        <Label Grid.Row="0" Grid.Column="0"
+                                Text="Adultos:" />
+
+                        <Label Grid.Row="0" Grid.Column="1"
+                               TextColor="{StaticResource Black}"
+                               Text="{Binding Value}" 
+                               BindingContext="{x:Reference stepperAdultos}"/>
+                   
+                        <Stepper Grid.Row="0" Grid.Column="2"
+                                 x:Name="stepperAdultos"
+                                 Minimum="0"
+                                 Maximum="10"
+                                 Increment="1" />
+
+                        <Label Grid.Row="1" Grid.Column="0"
+                               Text="Crianças:" />
+
+                        <Label Grid.Row="1" Grid.Column="1"
+                               TextColor="{StaticResource Black}"
+                               Text="{Binding Value}"
+                               BindingContext="{x:Reference stepperCriancas}" />
+
+                        <Stepper Grid.Row="1" Grid.Column="2"
+                             x:Name="stepperCriancas"
+                             Minimum="0"
+                             Maximum="30"
+                             Increment="1" />
+                        
+                     </Grid>
+
+                    <!-- FIX: Wrap multiple controls inside a container for Frame.Content -->
+                    <Frame Margin="10" Padding="10">
+                        <VerticalStackLayout>
+                            <Label Text="Escolha sua suíte" 
+                                   FontSize="Subtitle"
+                                   TextTransform="Uppercase"
+                                   TextColor="{StaticResource MidnightBlue}" />
+
+                            <Picker x:Name="pck_suite"
+                                Title="Selecione sua acomodação" 
+                                ItemDisplayBinding="{Binding Descricao}"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame Padding="10"
+                           Margin="10" >
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Período de Estadia" 
+                                   TextColor="{StaticResource MidnightBlue}"
+                                   TextTransform="Uppercase"
+                                   FontSize="Title"/>
+                            
+                            <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
+
+                                <Label Text="Check-in" />
+                                <DatePicker x:Name="dtp_checkin"
+                                            DateSelected="dtp_checkin_DateSelected"
+                                            Format="dd/MM/yyyy" />
+                            </HorizontalStackLayout>
+                            
+                            <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
+                                
+                                <Label Text="Check-out" />
+                                <DatePicker x:Name="dtp_checkout"
+                                            Format="dd/MM/yyyy" />
+                                
+                            </HorizontalStackLayout>
+                            
+                        </VerticalStackLayout>
+                        
+                    </Frame>
+
+                    <Button Text="Avançar" 
+                            Clicked="Button_Clicked" />
+                    
+                    <Frame Margin="20" />
+                    
+                    <Button Text="Sobre" 
+                            Clicked="Button_Clicked_1" 
+                            HorizontalOptions="Center"/>
+                    
+                </VerticalStackLayout>
+                
+            </VerticalStackLayout>
+            
+        </Frame>
+        
+    </VerticalStackLayout>
+    
+</ContentPage>
